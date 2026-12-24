@@ -1,8 +1,8 @@
 package basics;
 
-public class Circle extends Shape {
+public class Circle extends Shape implements Resizable{
 
-    private final double radius;
+    private double radius;
 
     public Circle(double radius){
         super("Circle");
@@ -17,5 +17,10 @@ public class Circle extends Shape {
     @Override
     public double perimeter() {
         return 2 * Math.PI * radius;
+    }
+
+    @Override
+    public void scale(double factor){
+        radius *= factor;
     }
 }

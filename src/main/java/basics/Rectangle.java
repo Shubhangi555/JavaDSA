@@ -1,6 +1,6 @@
 package basics;
 
-public class Rectangle extends Shape {
+public class Rectangle extends Shape{
 
     private double width;
     private double height;
@@ -15,4 +15,10 @@ public class Rectangle extends Shape {
     public double area(){
         return width * height;
     }
+
+    @Override
+    public double perimeter() {
+        return 2 * (width + height);
+    }
+
 }

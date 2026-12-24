@@ -1,25 +1,21 @@
 /**
- * Day 04: Inheritance (extends, super) and runtime polymorphism (@Override).
- * Practice: Circle and Rectangle override area() and are looped as parent-type objects.
- * Takeaway: the variable type decides what I can call; the object type decides what runs.
+ * Day 05: Abstract classes (shared state and code) and interfaces (can-do contracts).
+ * Practice: abstract Shape with a Resizable interface, checked using instanceof.
+ * Takeaway: neither can be created with new, but both can be used as variable types.
  */
 
 package basics;
 
-public class Shape {
+public abstract class Shape {
     protected String name;
 
     public Shape(String name){
         this.name = name;
     }
 
-    public double area(){
-        return 0;
-    }
+    public abstract double area();
 
-    public double perimeter(){
-        return 0;
-    }
+    public abstract double perimeter();
 
     @Override
     public String toString(){
