@@ -1,7 +1,7 @@
 /**
- * Day 03: Classes, objects, constructors and encapsulation.
- * Practice: BankAccount with private fields, validation and guarded deposit/withdraw.
- * Takeaway: private fields are class-only, so change state through methods with rules.
+ * Day 06: Exceptions (try/catch/finally, throw, checked vs unchecked).
+ * Practice: custom InsufficientBalanceException for BankAccount withdrawals.
+ * Takeaway: throw specific exceptions and catch them where they can be handled.
  */
 
 package basics;
@@ -35,7 +35,7 @@ public class BankAccount {
     }
     // Deposit method
     public boolean deposit(BigDecimal amount) {
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             return false;
         } else {
             balance = balance.add(amount);
@@ -44,14 +44,15 @@ public class BankAccount {
     }
 
     // Withdraw method
-    public boolean withdraw(BigDecimal amount) {
+    public void withdraw(BigDecimal amount) {
 
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(balance) > 0) {
-            return false;
-        } else {
-            balance = balance.subtract(amount);
-            return true;
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Withdrawal must be greater than zero");
         }
+        if(amount.compareTo(balance) > 0){
+            throw new InsufficientBalanceException("Insufficient balance");
+        }
+            balance = balance.subtract(amount);
     }
 
     // Display account details
@@ -65,8 +66,7 @@ public class BankAccount {
 
         BankAccount account = new BankAccount("Shubhangi", new BigDecimal("1000"));
         account.deposit(new BigDecimal("500.50"));
-        System.out.println(account.withdraw(new BigDecimal("2000"))); // false
-        System.out.println(account.withdraw(new BigDecimal("300")));  // true
         System.out.println(account);  // Owner: Shubhangi, Balance: 1200.50
     }
+
 }

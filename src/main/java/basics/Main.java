@@ -1,5 +1,7 @@
 package basics;
 
+import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -9,21 +11,39 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Hello and welcome!");
 
-        List<Shape> shapes = List.of(new Circle(5), new Rectangle(4, 6));
+        // ArthmeticException
+        System.out.println(Divide.safeDivide(10, 2));
 
-        for(Shape shape : shapes){
-            System.out.println(shape);
+        //NullPointerException
+        String s = null;
+        try{
+            System.out.println(s.length());
+        }catch (NullPointerException e){
+            System.out.println("NullPointer caught " + e.getMessage());
+        }finally {
+            System.out.println("Done");
         }
 
-        for(Shape shape: shapes){
-            if(shape instanceof Resizable r){
-                r.scale(2);
-            }
+        // IndexOutOfBounds
+
+        List<String> list = Arrays.asList("Apple", "Banana", "Kiwi");
+
+        try{
+            System.out.println(list.get(5));
+        }catch (IndexOutOfBoundsException e){
+            System.out.println("IndexOutOfBoundsException caught" + e.getMessage());
         }
 
-        for(Shape shape : shapes){
-            System.out.println(shape);
+        BankAccount account = new BankAccount("Shubhangi", new BigDecimal("20000"));
+        account.deposit(new BigDecimal("1000"));
+
+        try{
+            account.withdraw(new BigDecimal("300000"));
+            System.out.println("withdrawal successful");
+        }catch (InsufficientBalanceException e){
+            System.out.println("Error " + e.getMessage());
         }
+
+        System.out.println(account);
     }
-
 }
