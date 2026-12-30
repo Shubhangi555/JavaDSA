@@ -1,12 +1,13 @@
 /**
- * Day 08: Lambdas, method references and stream pipelines.
- * Practice: filter, map, sort, average, count, max and anyMatch on Students.
- * Takeaway: streams are lazy, single-use and never modify the source list.
+ * Day 09: Optional, final and immutable classes with defensive copies.
+ * Practice: immutable Course, findById with Optional and StudentNotFoundException.
+ * Takeaway: final locks the variable, while immutability protects the object.
  */
 
 package basics;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -17,6 +18,7 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("Hello and welcome!");
+        List<String> originalTopics = new ArrayList<>();
         List<Student> students = List.of(
                 new Student(1, "Priya", 85),
                 new Student(2, "Asha", 65),
@@ -68,7 +70,20 @@ public class Main {
 
         //Sort by marks in descending order
         students.stream()
-                .sorted(Comparator.comparing(Student::getMarks).reversed())
+                .sorted(Comparator.comparingInt(Student::getMarks).reversed())
                 .forEach(System.out::println);
+
+        originalTopics.add("Java");
+        originalTopics.add("Spring Boot");
+        originalTopics.add("Hibernate");
+
+        Course course = new Course("Java Full Stack", originalTopics);
+
+        originalTopics.add("Microservices");
+
+        System.out.println("Original topics: "+originalTopics);
+        System.out.println("Course topics: "+course.getTopics());
     }
+
 }
+

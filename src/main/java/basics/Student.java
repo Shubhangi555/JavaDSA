@@ -61,6 +61,12 @@ public class Student implements Comparable<Student> {
         return Objects.hash(id);
     }
 
+    static Optional<Student> findById(List<Student> list, int id) {
+        return list.stream()
+                .filter(student -> student.getId() == id)
+                .findFirst();
+    }
+
     public static void main(String[] args) {
         HashSet<Student> students = new HashSet<>();
 
@@ -106,5 +112,41 @@ public class Student implements Comparable<Student> {
             System.out.println(student);
         }
 
+        List<Student> studentsList = List.of(
+                new Student(1, "Priya", 85),
+                new Student(2, "Asha", 65),
+                new Student(3, "Rahul", 90),
+                new Student(4, "Amit", 75),
+                new Student(5, "Neha", 55),
+                new Student(6, "Karan", 90)
+        );
+        String name1 = findById(studentsList, 3)
+                .map(Student::getName)
+                .orElse("Not Found");
+
+        System.out.println("ID 3: " + name1);
+
+        String name2 = findById(studentsList, 99)
+                .map(Student::getName)
+                .orElse("Not Found");
+
+        System.out.println("ID 99: " + name2);
+
+        // 3. Find ID 99 using orElseThrow()
+        try {
+            Student student = findById(studentsList, 99)
+                    .orElseThrow(() ->
+                            new StudentNotFoundException(
+                                    "Student not found with ID 99"
+                            )
+                    );
+
+            System.out.println(student.getName());
+
+        } catch (StudentNotFoundException e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+
     }
+
 }
